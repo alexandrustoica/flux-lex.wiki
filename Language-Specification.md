@@ -188,7 +188,7 @@ range = "range" "(" "low" ":" constant "," "high" ":" constant ")"
 comment = "\\" {string} 
 ```
 
-![>](blob:https://imgur.com/3d8b22bd-234c-4db8-8f88-adedf76d6423)
+![>](blob:https://i.imgur.com/yDPWqFS.png)
 
 | Key | Codification | 
 |:--|--:|
