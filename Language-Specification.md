@@ -1,4 +1,3 @@
-Welcome to the flux.compiler wiki!
 ## Language Specification 
 
 ### Language Definition
@@ -189,6 +188,8 @@ range = "range" "(" "low" ":" constant "," "high" ":" constant ")"
 comment = "\\" {string} 
 ```
 
+![>](blob:https://imgur.com/3d8b22bd-234c-4db8-8f88-adedf76d6423)
+
 | Key | Codification | 
 |:--|--:|
 |identifier   | 00 |
@@ -228,4 +229,4 @@ comment = "\\" {string}
 |’            | 34 |
 |//           | 35 |
 |}            | 36 |
-|//           | 37 |
+|{            | 37 |
