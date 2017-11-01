@@ -243,3 +243,11 @@ REGEX_OPERATORS = "$REGEX_SPECIAL_OPERATORS|$REGEX_RELATION|$REGEX_MATH_OPERATOR
 REGEX_NUMBERS = "\\d+"
 REGEX_TOKENS = "$REGEX_CONST_STRING|(\\w+)|$REGEX_OPERATORS|$REGEX_ATTRIBUTION|$REGEX_SEPARATORS|$REGEX_NUMBERS"
 ```
+
+### Algorithm
+
+1. The lexical analyzer reads from the file source the data as list of strings. (a list for each line) 
+2. The lexical analyzer uses a Finder in order to find all the tokens from the string / line (that respect the REGEX_TOKEN).
+3. The lexical analyzer takes each token from the line and tries to find the token's type (identifier, keyword, constant etc).
+4. The lexical analyzer saves the token in the internal form of the program (and in the table of symbols if the token is identifier or const).
+5. If the lexical analyzer finds an error (identifier with wrong name format, open quotes, etc), the analyzer will save it to an accumulator of errors using it's own ***validator*** object.
