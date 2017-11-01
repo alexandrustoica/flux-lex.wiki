@@ -230,3 +230,16 @@ comment = "\\" {string}
 |//           | 35 |
 |}            | 36 |
 |{            | 37 |
+
+```
+REGEX_RELATION = "!=|==|>=|<=|<|>"
+REGEX_IDENTIFIER = "\\b(_|[a-z]|[A-Z])((_|[a-z]|[A-Z]|\\d){0,249})\\b"
+REGEX_CONST_STRING = "\"[^\"]+\""
+REGEX_SPECIAL_OPERATORS = "->"
+REGEX_MATH_OPERATORS = "\\+|-|/|\\*|%"
+REGEX_SEPARATORS = "[ (){}:;\",\\t]"
+REGEX_ATTRIBUTION = "="
+REGEX_OPERATORS = "$REGEX_SPECIAL_OPERATORS|$REGEX_RELATION|$REGEX_MATH_OPERATORS"
+REGEX_NUMBERS = "\\d+"
+REGEX_TOKENS = "$REGEX_CONST_STRING|(\\w+)|$REGEX_OPERATORS|$REGEX_ATTRIBUTION|$REGEX_SEPARATORS|$REGEX_NUMBERS"
+```
