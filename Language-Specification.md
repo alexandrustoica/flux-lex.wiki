@@ -150,11 +150,10 @@ low_level_operator = "-" | "+" | relation
 atom = identifier | constant
 ```
 ```
-instruction = loop_instruction | conditional_instruction | assigment |
-												function_call
+instruction = loop_instruction | conditional_instruction | assignment |function_call
 ```
 ```
-assigment = identifier "=" expression
+assignment = identifier "=" expression
 ```
 ```
 conditional_instruction = "if" "(" condition ")" "{" block "}"
@@ -178,8 +177,7 @@ function_call = identifier "(" { identifier ":" (identifier | constant) } ")" ";
 read = "read" "(" {"filename" ":" atom} ")" ";"
 ```
 ```
-print = "print" "(" ({expession} | 
-	{expession} ","	{"filename" ":" atom}) ")" ";"
+print = "print" "(" ({expression} | {expression} "," {"filename" ":" atom}) ")" ";"
 ```
 ```
 range = "range" "(" "low" ":" constant "," "high" ":" constant ")"
@@ -230,24 +228,3 @@ comment = "\\" {string}
 |//           | 35 |
 |}            | 36 |
 |{            | 37 |
-
-```
-REGEX_RELATION = "!=|==|>=|<=|<|>"
-REGEX_IDENTIFIER = "\\b(_|[a-z]|[A-Z])((_|[a-z]|[A-Z]|\\d){0,249})\\b"
-REGEX_CONST_STRING = "\"[^\"]+\""
-REGEX_SPECIAL_OPERATORS = "->"
-REGEX_MATH_OPERATORS = "\\+|-|/|\\*|%"
-REGEX_SEPARATORS = "[ (){}:;\",\\t]"
-REGEX_ATTRIBUTION = "="
-REGEX_OPERATORS = "$REGEX_SPECIAL_OPERATORS|$REGEX_RELATION|$REGEX_MATH_OPERATORS"
-REGEX_NUMBERS = "\\d+"
-REGEX_TOKENS = "$REGEX_CONST_STRING|(\\w+)|$REGEX_OPERATORS|$REGEX_ATTRIBUTION|$REGEX_SEPARATORS|$REGEX_NUMBERS"
-```
-
-### Algorithm
-
-1. The lexical analyzer reads from the file source the data as list of strings. (a list for each line) 
-2. The lexical analyzer uses a Finder in order to find all the tokens from the string / line (that respect the REGEX_TOKEN).
-3. The lexical analyzer takes each token from the line and tries to find the token's type (identifier, keyword, constant etc).
-4. The lexical analyzer saves the token in the internal form of the program (and in the table of symbols if the token is identifier or const).
-5. If the lexical analyzer finds an error (identifier with wrong name format, open quotes, etc), the analyzer will save it to an accumulator of errors using it's own ***validator*** object.
