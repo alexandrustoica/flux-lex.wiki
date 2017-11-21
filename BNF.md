@@ -1,4 +1,4 @@
-```java
+```python
 <program> ::= ε | <comment> <program> | <block> <program> | <function> <program>
 
 <block> ::=  <instruction_list> | <comment>  <instruction_list> | <declaration_list> <instruction_list>
