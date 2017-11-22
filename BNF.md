@@ -30,8 +30,8 @@
 <assignment> ::= <identifier> "=" <expression>
 
 <conditional_instruction> ::= "if" "(" <condition> ")" "{" <block> "}" | 
-      <conditional_instruction> {"else" "if" "(" <condition> ")" "{" <block> "}"} |
-      <conditional_instruction> {"else" "{" block"}"}
+      <conditional_instruction> "else" "if" "(" <condition> ")" "{" <block> "}" |
+      <conditional_instruction> "else" "{" <block> "}"
 <condition> ::= <expression> | <expression> <relation> <expression> 
 
 <loop_instruction> ::= "for" "(" <type> <identifier> ":" <interval> ")" "{" <block> "}"
